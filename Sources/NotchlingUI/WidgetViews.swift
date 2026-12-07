@@ -70,8 +70,10 @@ struct WingWidgetView: View {
             AgentWing(now: model.now, wingWidth: wingWidth)
         case .activity:
             ActivityWing(now: model.now, wingWidth: wingWidth)
+        case .timer:
+            TimerWing(now: model.now)
         case .musicCard, .remindersCard, .dayCard, .focusCard, .calendarCard, .weatherCard, .worldClockCard,
-             .countdownCard, .notesCard, .agentCard, .activityCard:
+             .countdownCard, .notesCard, .agentCard, .activityCard, .timerCard:
             EmptyView()   // panel-only; `WidgetLayout` never puts these in a wing
         }
     }
@@ -120,6 +122,7 @@ struct PanelWidgetView: View {
         case .notesCard: NotesCard()
         case .agentCard: AgentCard(now: model.now)
         case .activityCard: ActivityCard()
+        case .timerCard: TimerCard(now: model.now)
         default: EmptyView()   // wing-only
         }
     }
