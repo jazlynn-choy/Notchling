@@ -44,6 +44,7 @@ public enum WidgetKind: String, CaseIterable, Identifiable, Sendable {
     case countdown = "countdown"
     case agent = "agent"
     case activity = "activity"
+    case timer = "timer"
     // Panel widgets
     case musicCard = "musicCard"
     case remindersCard = "remindersCard"
@@ -56,6 +57,7 @@ public enum WidgetKind: String, CaseIterable, Identifiable, Sendable {
     case notesCard = "notesCard"
     case agentCard = "agentCard"
     case activityCard = "activityCard"
+    case timerCard = "timerCard"
 
     public var id: String { rawValue }
 
@@ -82,6 +84,7 @@ public enum WidgetKind: String, CaseIterable, Identifiable, Sendable {
         case .agentCard: return "Claude Code sessions"
         case .activity: return "Terminal"
         case .activityCard: return "Terminal activity"
+        case .timer, .timerCard: return "Timer and stopwatch"
         }
     }
 
@@ -111,6 +114,8 @@ public enum WidgetKind: String, CaseIterable, Identifiable, Sendable {
         case .agentCard: return "Every Claude Code session: working, waiting or done"
         case .activity: return "Progress of a `notch run` command, then ✓ or ✗"
         case .activityCard: return "Recent commands and messages from the `notch` command"
+        case .timer: return "Time left on a timer, or the stopwatch, while either runs"
+        case .timerCard: return "A timer of any length, and a stopwatch with laps"
         }
     }
 
@@ -132,16 +137,17 @@ public enum WidgetKind: String, CaseIterable, Identifiable, Sendable {
         case .notesCard: return "note.text"
         case .agent, .agentCard: return "sparkle"
         case .activity, .activityCard: return "terminal"
+        case .timer, .timerCard: return "stopwatch"
         }
     }
 
     public func fits(_ slot: WidgetSlot) -> Bool {
         switch self {
         case .nowPlaying, .nowPlayingOrDate, .date, .time, .battery, .reminderCount, .focusTimer, .nextEvent,
-             .weather, .worldClock, .countdown, .agent, .activity:
+             .weather, .worldClock, .countdown, .agent, .activity, .timer:
             return slot.isWing
         case .musicCard, .remindersCard, .dayCard, .focusCard, .calendarCard, .weatherCard, .worldClockCard,
-             .countdownCard, .notesCard, .agentCard, .activityCard:
+             .countdownCard, .notesCard, .agentCard, .activityCard, .timerCard:
             return slot == .panel
         }
     }
@@ -150,7 +156,7 @@ public enum WidgetKind: String, CaseIterable, Identifiable, Sendable {
     public var defaultCardSize: CardSize {
         switch self {
         case .remindersCard, .calendarCard, .agentCard: return .large
-        case .activityCard: return .medium
+        case .activityCard, .timerCard: return .medium
         case .musicCard, .notesCard, .worldClockCard: return .medium
         default: return .small
         }
