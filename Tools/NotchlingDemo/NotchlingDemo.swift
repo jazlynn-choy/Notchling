@@ -138,6 +138,7 @@ final class Demo {
         let scene = DemoScene(model: model, caption: caption, size: size,
                               windowHeight: geometry.windowFrame(on: CGRect(origin: .zero, size: size)).height)
             .environmentObject(settings).environmentObject(reminders).environmentObject(FocusTimer(defaults: defaults))
+            .environmentObject(TimerStore(defaults: defaults))
             .environmentObject(CalendarStore(provider: DemoCalendar()))
             .environmentObject(MusicSearch(media: media)).environmentObject(weather)
             .environmentObject(NotesStore(defaults: defaults)).environmentObject(agents)

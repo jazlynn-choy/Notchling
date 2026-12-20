@@ -13,6 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private lazy var reminders = RemindersStore(provider: EventKitRemindersProvider(),
                                                 listID: settings.selectedListID)
     private let focus = FocusTimer()
+    private let timers = TimerStore()
     private let calendar = CalendarStore(provider: EventKitCalendarProvider())
     private let media: MediaProviding = AppleScriptMediaProvider()
     private let spotify = SpotifyConnection(http: URLSessionHTTPClient(), secrets: KeychainSecretStore(),
@@ -82,7 +83,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.start()
         // The focus timer checks for "done" on the same 1-second clock the UI uses.
         model.$now
-            .sink { [weak self] now in self?.focus.tick(now: now) }
+            .sink { [weak self] now in
+                self?.focus.tick(now: now)
+                self?.timers.tick(now: now)
+            }
             .store(in: &modelSubscriptions)
     }
 
@@ -92,6 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .environmentObject(settings)
             .environmentObject(reminders)
             .environmentObject(focus)
+            .environmentObject(timers)
             .environmentObject(calendar)
             .environmentObject(search)
             .environmentObject(weather)
@@ -207,6 +212,11 @@ extension AppDelegate {
             Self.chime(session.state == .needsInput ? "Funk" : "Glass")
         }
         focus.onFinish = { Self.chime("Glass") }
+        // A timer ending should be noticed: open the panel as well as chime.
+        timers.onFinish = { [weak self] in
+            Self.chime("Glass")
+            self?.setExpanded(true)
+        }
 
         // Typing needs the panel to be the key window; a non-activating panel only becomes
         // key on its own when a text field is clicked, not when search opens from a button.

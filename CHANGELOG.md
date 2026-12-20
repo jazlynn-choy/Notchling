@@ -8,6 +8,7 @@ Notable changes to Notchling, newest first. The format follows
 
 ### Added
 
+- A timer and stopwatch widget: a timer of any length (type `10`, `1:30` or `1h 5m`) that chimes and opens the panel when it ends, and a stopwatch with laps. Both can also show beside the notch while they run.
 - Logging through Apple's unified log, so problems can be diagnosed from Console.app or `log stream`.
 - VoiceOver labels on the icon-only buttons and the wing widgets.
 - `CONTRIBUTING.md`, `SECURITY.md`, this changelog, and issue and pull request templates.
